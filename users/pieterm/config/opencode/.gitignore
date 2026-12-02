@@ -2,4 +2,3 @@ node_modules
 package-lock.json
 bun.lock
 service.json
-plugins/paseo-managed-bridge

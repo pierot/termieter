@@ -1,0 +1,21 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "defaultProvider": "omlx",
+  "defaultModel": "Qwen3.8-27B-oQ4e-mtp",
+  "defaultThinkingLevel": "xhigh",
+  "quietStartup": true,
+  "theme": "dark",
+  "compaction": {
+    "modelOverrides": {
+      "omlx/Qwen3.8-27B-oQ4e-mtp": { "reserveTokens": 31072 }
+    }
+  },
+  "packages": [
+    "npm:pi-web-access",
+    { "source": "npm:@plannotator/pi-extension", "skills": [] },
+    "npm:pi-simplify",
+    "npm:@juanibiapina/pi-powerbar",
+    "npm:@tmustier/pi-usage-extension",
+    "npm:pi-manage-todo-list"
+  ]
+}

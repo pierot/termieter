@@ -12,6 +12,9 @@ export DROPBOX="$HOME/Dropbox"
 
 export PATH="/usr/local/opt/gnu-sed/libexec/gnubin:$PATH"
 
+# T3 Code: no product usage events.
+export T3CODE_TELEMETRY_ENABLED=false
+
 ###################################
 
 alias ap='ansible-playbook'
