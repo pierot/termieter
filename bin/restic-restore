@@ -1,0 +1,69 @@
+#!/bin/bash
+#
+# restic-restore — open a restic repository in Backrest, to restore files.
+#
+# Asks for the repository address, the key ID, the application key and the
+# repository password. Backrest runs on 127.0.0.1:9898 from a temporary
+# folder. Ctrl-C stops Backrest and deletes the folder, with the keys, the
+# config and the cache. Restored files stay where you restore them.
+
+set -euo pipefail
+
+url=http://127.0.0.1:9898
+
+command -v backrest >/dev/null || brew install garethgeorge/backrest-tap/backrest
+
+if nc -z 127.0.0.1 9898; then
+  echo "Port 9898 is in use. Stop the program on that port, then try again." >&2
+  exit 1
+fi
+
+read -r -p "Repository address (s3:https://s3.<region>.backblazeb2.com/<bucket>): " uri
+read -r -p "Key ID: " key_id
+read -r -s -p "Application key: " key; echo
+read -r -s -p "Repository password: " password; echo
+
+dir=$(mktemp -d "${TMPDIR:-/tmp}/restic-restore.XXXXXX")
+pid=
+cleanup() {
+  if [ -n "$pid" ]; then
+    kill "$pid" 2>/dev/null || true
+    wait "$pid" 2>/dev/null || true
+  fi
+  rm -rf "$dir"
+}
+trap cleanup EXIT
+trap 'exit 130' INT TERM
+
+echo '{"modno":1,"version":6,"instance":"restore","auth":{"disabled":true}}' > "$dir/config.json"
+
+echo "Starting Backrest. Each start downloads restic."
+RESTIC_CACHE_DIR="$dir/cache" backrest --config-file "$dir/config.json" \
+  --data-dir "$dir/data" --bind-address 127.0.0.1:9898 > "$dir/backrest.log" 2>&1 &
+pid=$!
+
+until curl -s -o /dev/null "$url/"; do
+  if ! kill -0 "$pid" 2>/dev/null; then
+    echo "Backrest stopped:" >&2
+    tail -20 "$dir/backrest.log" >&2
+    exit 1
+  fi
+  sleep 1
+done
+
+# jq reads the values from its environment, so no value is on a command line
+if ! answer=$(RR_URI=$uri RR_KEY_ID=$key_id RR_KEY=$key RR_PASSWORD=$password jq -n '
+    {repo: {id: "backup", uri: env.RR_URI, password: env.RR_PASSWORD,
+      env: ["AWS_ACCESS_KEY_ID=" + env.RR_KEY_ID, "AWS_SECRET_ACCESS_KEY=" + env.RR_KEY],
+      flags: ["--no-lock"]}}' |
+  curl -sS --fail-with-body -H 'Content-Type: application/json' --data-binary @- \
+    "$url/v1.Backrest/AddRepo"); then
+  echo "Backrest cannot add the repository:" >&2
+  echo "$answer" >&2
+  exit 1
+fi
+
+open "$url"
+echo "Backrest runs on $url. Restores go to ~/Downloads by default."
+echo "Press Ctrl-C to stop Backrest and delete the keys, the config and the cache."
+wait "$pid"
