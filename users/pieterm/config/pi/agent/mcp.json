@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "chrome-devtools": {
+      "command": "/opt/homebrew/bin/npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@1.14.0",
+        "--autoConnect",
+        "--no-usage-statistics",
+        "--no-performance-crux"
+      ],
+      "env": { "PATH": "/opt/homebrew/bin:${PATH}" },
+      "description": "Controls the running Google Chrome of the user: tabs, navigation, clicks, forms, text snapshots."
+    }
+  }
+}

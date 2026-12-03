@@ -211,6 +211,7 @@ users/pieterm/config/pi/**
 # Custom providers. Use $NAME or !command for API keys, never a literal key.
 !users/pieterm/config/pi/agent/models.json
 !users/pieterm/config/pi/agent/AGENTS.md
+!users/pieterm/config/pi/agent/mcp.json
 !users/pieterm/config/pi/agent/extensions/omlx.ts
 !users/pieterm/config/pi/agent/extensions/permission-gate.ts
 # '!' on a file is ignored if its parent dir is excluded, so re-include the dirs
