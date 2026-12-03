@@ -5,6 +5,7 @@
   "defaultThinkingLevel": "xhigh",
   "quietStartup": true,
   "theme": "dark",
+  "retry": { "maxRetries": 8 },
   "compaction": {
     "modelOverrides": {
       "omlx/Qwen3.8-27B-oQ4e-mtp": { "reserveTokens": 31072 }
