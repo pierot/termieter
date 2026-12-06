@@ -10,25 +10,8 @@ have() {
 # THEME & COLORS
 ###############################################################################
 
-# Set theme based on system
+# Single theme for all systems; no platform detection needed
 ZSH_THEME="termieter"
-
-# Debian servers
-if [ -n "$(uname -a | grep Debian)" ]; then
-  ZSH_THEME="termieter"
-fi
-
-# RPI (armv6l, armv7l)
-if [ -n "$(uname -a | grep armv6l)" ] || [ -n "$(uname -a | grep armv7l)" ]; then
-  ZSH_THEME="termieter"
-fi
-
-# RPI or ARM (aarch64)
-if [ -n "$(uname -a | grep aarch64)" ]; then
-  if [ -n "$(cat /proc/device-tree/model 2>/dev/null | grep -a "Raspberry")" ]; then
-    ZSH_THEME="termieter"
-  fi
-fi
 
 # Colors for ls and autocompletion
 if have dircolors; then
@@ -110,9 +93,49 @@ ZSH_AUTOSUGGEST_USE_ASYNC=1
 # LOAD PLUGINS
 ###############################################################################
 
+# Cache the `<bin> init zsh` output keyed on the binary's mtime.
+# The output is static shell code, so it can be reused across shells.
+# Usage: _cached_init <label> <binary> <init args...>
+zmodload zsh/stat
+_cached_init() {
+  local label="$1" bin="$2"
+  shift 2
+  # NB: not `path` — that shadows zsh's special $path array
+  local bin_path=${commands[$bin]}
+  [[ -n "$bin_path" ]] || return 1
+  local mtime
+  mtime=$(stat "$bin_path")
+  mtime=${mtime#*mtime}
+  mtime=${mtime%%$'\n'*}
+  mtime=${mtime//[!0-9]/}
+  [[ -n "$mtime" ]] || return 1
+  local cache_file="$HOME/.cache/termieter/${label}-init"
+  if [[ -r "$cache_file" ]]; then
+    local cached
+    IFS= read -r cached < "$cache_file"
+    if [[ "$cached" == "# $mtime" ]]; then
+      source "$cache_file"
+      return 0
+    fi
+  fi
+  local init_out
+  if ! init_out=$(command "$bin" "$@"); then
+    # Fall back to the inline path on failure
+    eval "$(command "$bin" "$@")"
+    return 0
+  fi
+  mkdir -p "$HOME/.cache/termieter"
+  local tmp="$cache_file.tmp.$$"
+  { printf '# %s\n' "$mtime"
+    print -r -- "$init_out"
+  } > "$tmp"
+  mv "$tmp" "$cache_file"
+  source "$cache_file"
+}
+
 # Check if starship is available - use it instead of theme if present
 if have starship; then
-  eval "$(starship init zsh)"
+  _cached_init starship starship init zsh
 else
   # Load minimal plugins when not using starship
 

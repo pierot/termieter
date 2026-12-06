@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 
-if [[ $OS == 'OSX' ]]; then
+# $OS is not set in the tmux context (segments run without zsh); use uname.
+if [ "$(uname)" == "Darwin" ]; then
   uptime | cut -d "," -f 3- | cut -d ":" -f2 | sed 's/,/./g'
 else
   uptime | cut -d "," -f 3- | cut -d ":" -f2 | sed 's/,//g'

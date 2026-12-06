@@ -1,19 +1,18 @@
 #!/bin/zsh
 
 export TRM=~/.termieter
-export CURRENT_SHELL=`ps -p $$ | tail -1 | awk '{print $NF}'`
 
-if [[ $CURRENT_SHELL == '-bash' ]]; then
-  export CURRENT_SHELL='/bin/bash'
-fi
-
-if [[ $CURRENT_SHELL == '-zsh' ]]; then
-  export CURRENT_SHELL='/bin/zsh'
+# Set SHELL to the current shell without forking ps.
+# (env is only sourced by zsh and bash.)
+if [[ -n "$ZSH_NAME" ]]; then
+  export CURRENT_SHELL="/bin/zsh"
+elif [[ -n "$BASH_VERSION" ]]; then
+  export CURRENT_SHELL="/bin/bash"
 fi
 
 export SHELL=$CURRENT_SHELL
 
-if [[ `uname` == 'Darwin' ]]; then
+if [[ "$OSTYPE" == darwin* ]]; then
   export OS='OSX'
 fi
 
@@ -26,7 +25,7 @@ export SAVEHIST=250000         # max size
 export HISTIGNORE="ls:l:ll:&:[bf]g:exit:pwd:clear:reload\!:[ \t]*"
 export HISTTIMEFORMAT="%d/%m/%y %T "
 
-if [[ $CURRENT_SHELL == 'bash' ]]; then
+if [[ "$CURRENT_SHELL" == *bash ]]; then
   shopt -s histappend         # append to bash_history if Terminal quits
 fi
 

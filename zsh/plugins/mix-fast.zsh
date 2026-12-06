@@ -11,7 +11,8 @@ _mix_refresh () {
 }
 
 _mix_does_task_list_need_generating () {
-  [ ! -f .mix_tasks ];
+  # Regenerate when missing, or when mix.exs is newer than the cache
+  [ ! -f .mix_tasks ] || [[ .mix_tasks -ot mix.exs ]]
 }
 
 _mix_generate () {

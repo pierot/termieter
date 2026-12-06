@@ -39,3 +39,14 @@ justified_db_restore() {
   echo "Restoring to database: $db_name"
   ./script/db_restore restore -f "$decrypted_file" -d "$db_name"
 }
+
+###################################
+
+# Light pane colours for the e-ink theme while pi runs.
+pi() {
+  [[ -t 1 ]] && printf '\e]11;#e2ded8\a\e]10;#121110\a'
+  command pi "$@"
+  local rc=$?
+  [[ -t 1 ]] && printf '\e]111\a\e]110\a'
+  return $rc
+}

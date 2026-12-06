@@ -4,19 +4,39 @@
   "defaultModel": "Qwen3.8-27B-oQ4e-mtp",
   "defaultThinkingLevel": "xhigh",
   "quietStartup": true,
-  "theme": "dark",
-  "retry": { "maxRetries": 8 },
+  "theme": "e-ink/e-ink-dark",
+  "retry": {
+    "maxRetries": 8
+  },
   "compaction": {
     "modelOverrides": {
-      "omlx/Qwen3.8-27B-oQ4e-mtp": { "reserveTokens": 31072 }
+      "omlx/Qwen3.8-27B-oQ4e-mtp": {
+        "reserveTokens": 31072
+      }
     }
   },
   "packages": [
     "npm:pi-web-access",
-    { "source": "npm:@plannotator/pi-extension", "skills": [] },
+    {
+      "source": "npm:@plannotator/pi-extension",
+      "skills": []
+    },
     "npm:pi-simplify",
     "npm:@juanibiapina/pi-powerbar",
     "npm:@tmustier/pi-usage-extension",
-    "npm:pi-manage-todo-list"
-  ]
+    "npm:pi-manage-todo-list",
+    {
+      "source": "git:github.com/sting8k/pi-themes@9df900d148a8c910992c205c7e924485f680309e",
+      "themes": [
+        "themes/e-ink.json",
+        "themes/e-ink-dark.json"
+      ]
+    }
+  ],
+  "lastChangelogVersion": "1.7.0",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:@tmustier/pi-usage-extension\",\"scope\":\"user\"}": "0.10.2",
+    "{\"source\":\"npm:pi-manage-todo-list\",\"scope\":\"user\"}": "0.4.0"
+  }
 }

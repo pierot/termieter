@@ -1,3 +1,4 @@
 #!/usr/bin/env bash
 
-uptime | grep -PZo "(?<=up )[^,]*"
+# Portable uptime "up <time>" extraction (BSD grep lacks -PZo).
+uptime | sed 's/.*up \([^,]*\).*/\1/'
