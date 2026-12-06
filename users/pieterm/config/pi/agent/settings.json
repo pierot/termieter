@@ -1,10 +1,10 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "defaultProvider": "omlx",
-  "defaultModel": "Qwen3.8-27B-oQ4e-mtp",
+  "defaultModel": "QInkling-2-Mini-oQ4e-mtp",
   "defaultThinkingLevel": "xhigh",
   "quietStartup": true,
-  "theme": "e-ink/e-ink-dark",
+  "theme": "neon-noir",
   "retry": {
     "maxRetries": 8
   },
@@ -31,12 +31,20 @@
         "themes/e-ink.json",
         "themes/e-ink-dark.json"
       ]
-    }
+    },
+    "npm:@spences10/pi-themes",
+    "npm:pi-powerline-footer"
   ],
   "lastChangelogVersion": "1.7.0",
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:@tmustier/pi-usage-extension\",\"scope\":\"user\"}": "0.10.2",
-    "{\"source\":\"npm:pi-manage-todo-list\",\"scope\":\"user\"}": "0.4.0"
+    "{\"source\":\"npm:pi-manage-todo-list\",\"scope\":\"user\"}": "0.4.0",
+    "{\"source\":\"npm:pi-powerline-footer\",\"scope\":\"user\"}": "0.22.0"
+  },
+  "powerline": {
+    "preset": "full",
+    "placement": "below",
+    "welcome": true
   }
 }

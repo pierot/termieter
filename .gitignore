@@ -180,7 +180,6 @@ users/pieterm/config/containers/podman-connections.json*
 users/pieterm/config/containers/podman/machine*
 users/pieterm/config/containers/enable-rosetta
 users/pieterm/config/gh/hosts.yml
-users/pieterm/config/github-copilot
 users/pieterm/config/lnav/*history
 users/pieterm/config/lnav/*sample
 users/pieterm/config/lnav/configs/default/*.sample
@@ -204,28 +203,6 @@ users/pieterm/config/zed/prompts/*mdb
 users/pieterm/config/systemd/user/ctx.service
 users/pieterm/config/systemd/user/default.target.wants/ctx.service
 
-# pi agent: ignore everything, then allow only curated, non-secret config.
-# Guards against auth.json / sessions / caches ever being committed.
-users/pieterm/config/pi/**
-!users/pieterm/config/pi/agent/settings.json
-# Custom providers. Use $NAME or !command for API keys, never a literal key.
-!users/pieterm/config/pi/agent/models.json
-!users/pieterm/config/pi/agent/AGENTS.md
-!users/pieterm/config/pi/agent/mcp.json
-!users/pieterm/config/pi/agent/extensions/omlx.ts
-!users/pieterm/config/pi/agent/extensions/permission-gate.ts
-# '!' on a file is ignored if its parent dir is excluded, so re-include the dirs
-!users/pieterm/config/pi/
-!users/pieterm/config/pi/agent/
-!users/pieterm/config/pi/agent/extensions/
-
-# vibe agent: ignore everything, then allow only curated, non-secret config.
-# Guards against .env (MISTRAL_API_KEY) / history / logs ever being committed.
-users/pieterm/config/vibe/**
-!users/pieterm/config/vibe/config.toml
-!users/pieterm/config/vibe/instructions.md
-# '!' on a file is ignored if its parent dir is excluded, so re-include the dir
-!users/pieterm/config/vibe/
 
 .aider*
 ./.claude

@@ -41,12 +41,3 @@ justified_db_restore() {
 }
 
 ###################################
-
-# Light pane colours for the e-ink theme while pi runs.
-pi() {
-  [[ -t 1 ]] && printf '\e]11;#e2ded8\a\e]10;#121110\a'
-  command pi "$@"
-  local rc=$?
-  [[ -t 1 ]] && printf '\e]111\a\e]110\a'
-  return $rc
-}
