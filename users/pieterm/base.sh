@@ -45,7 +45,7 @@ justified_db_restore() {
 # Color the tmux pane of Claude Code brown. Reset the pane when Claude exits.
 claude() {
   [[ -z $TMUX_PANE ]] && { command claude "$@"; return; }
-  tmux set -p -t "$TMUX_PANE" window-style 'bg=#2d2118'
+  tmux set -p -t "$TMUX_PANE" window-style 'bg=#211811'
   { command claude "$@" } always { tmux set -pu -t "$TMUX_PANE" window-style }
 }
 
