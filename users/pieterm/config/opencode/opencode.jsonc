@@ -1,6 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "omlx/Qwen3.8-27B-oQ4e-mtp",
+  "model": "omlx/Inkling-2-Mini-oQ4e-mtp",
   // Local model only. This hides the hosted models of the built-in "opencode" provider.
   "enabled_providers": ["omlx"],
   "autoupdate": true,
@@ -20,7 +20,8 @@
       "name": "oMLX",
       "package": "@opencode/ai/providers/openai-compatible",
       "settings": {
-        "baseURL": "http://127.0.0.1:9000/v1",
+        // The oMLX URL of this Mac. The file is outside the dotfiles repo.
+        "baseURL": "{file:~/.omlx/base_url}",
         // Inference-only oMLX sub key. The file is outside the dotfiles repo.
         "apiKey": "{file:~/.omlx/opencode.key}"
       },
@@ -51,7 +52,7 @@
       // `opencode service` commands stop the server that runs the agent.
       "*opencode service*": "deny"
     },
-    // ctx is for Claude Code only. OpenCode also finds ~/.claude/skills/ctx.
-    "skill": { "ctx": "deny" }
+    // plannotator is for Claude Code only. OpenCode also finds ~/.claude/skills/plannotator*.
+    "skill": { "plannotator*": "deny" }
   }
 }

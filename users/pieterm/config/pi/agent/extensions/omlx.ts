@@ -1,9 +1,11 @@
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 
 // Registers the provider "omlx" with each chat model that oMLX serves.
-const BASE_URL = "http://127.0.0.1:9000/v1";
+// A Mac without a local oMLX server has the server URL in this file.
+const URL_FILE = `${homedir()}/.omlx/base_url`;
+const BASE_URL = existsSync(URL_FILE) ? readFileSync(URL_FILE, "utf8").trim() : "http://127.0.0.1:9000/v1";
 // Inference-only oMLX sub key. OpenCode uses the same file.
 const KEY_FILE = `${homedir()}/.omlx/opencode.key`;
 const EFFORT_LEVELS = ["minimal", "low", "medium", "high", "xhigh", "max"];

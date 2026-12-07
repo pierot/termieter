@@ -4,8 +4,8 @@ import { homedir } from "node:os"
 
 // Adds each chat model that oMLX serves to the provider "omlx".
 // A model with an entry in opencode.jsonc keeps that entry.
-// The URL and the key file are equal to providers.omlx.settings in opencode.jsonc.
-const MODELS_URL = "http://127.0.0.1:9000/v1/models"
+// The URL file and the key file are equal to providers.omlx.settings in opencode.jsonc.
+const MODELS_URL = `${readFileSync(`${homedir()}/.omlx/base_url`, "utf8").trim()}/models`
 const KEY_FILE = `${homedir()}/.omlx/opencode.key`
 const REFRESH_MS = 60_000
 

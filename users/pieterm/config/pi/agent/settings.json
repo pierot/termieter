@@ -1,7 +1,7 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "defaultProvider": "omlx",
-  "defaultModel": "QInkling-2-Mini-oQ4e-mtp",
+  "defaultModel": "Inkling-2-Mini-oQ4e-mtp",
   "defaultThinkingLevel": "xhigh",
   "quietStartup": true,
   "theme": "neon-noir",
@@ -17,10 +17,6 @@
   },
   "packages": [
     "npm:pi-web-access",
-    {
-      "source": "npm:@plannotator/pi-extension",
-      "skills": []
-    },
     "npm:pi-simplify",
     "npm:@juanibiapina/pi-powerbar",
     "npm:@tmustier/pi-usage-extension",
@@ -35,7 +31,7 @@
     "npm:@spences10/pi-themes",
     "npm:pi-powerline-footer"
   ],
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:@tmustier/pi-usage-extension\",\"scope\":\"user\"}": "0.10.2",
@@ -45,6 +41,7 @@
   "powerline": {
     "preset": "full",
     "placement": "below",
-    "welcome": true
+    "welcome": true,
+    "disabledSegments": ["hostname"]
   }
 }
