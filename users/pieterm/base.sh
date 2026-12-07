@@ -42,10 +42,12 @@ justified_db_restore() {
 
 ###################################
 
-# Color the tmux pane of Claude Code brown. Reset the pane when Claude exits.
+# Color the tmux pane of Claude Code with a random dark color. Reset the pane when Claude exits.
+# All colors have OKLCH lightness 0.22 and chroma 0.02. No hue is near the blue terminal background.
 claude() {
+  local bgs=('#211811' '#1f1910' '#1a1b11' '#151d14' '#101d1a' '#0f1d1f' '#181923' '#1d1821' '#21171c' '#221617')
   [[ -z $TMUX_PANE ]] && { command claude "$@"; return; }
-  tmux set -p -t "$TMUX_PANE" window-style 'bg=#211811'
+  tmux set -p -t "$TMUX_PANE" window-style "bg=${bgs[RANDOM % $#bgs + 1]}"
   { command claude "$@" } always { tmux set -pu -t "$TMUX_PANE" window-style }
 }
 
