@@ -14,7 +14,7 @@
   //   }
   // OpenCode compacts when the context passes limit.context - buffer:
   // 95072 - 31072 = 64000 tokens.
-  "compaction": { "auto": true, "keep": { "tokens": 15000 }, "buffer": 31072 },
+  "compaction": { "auto": true, "keep": { "tokens": 20000 }, "buffer": 31072 },
   "providers": {
     "omlx": {
       "name": "oMLX",
@@ -40,8 +40,24 @@
       }
     }
   },
-  // Titles do not need reasoning.
-  "agents": { "title": { "model": "omlx/Qwen3.8-27B-oQ4e-mtp#nothink" } },
+  // The running Google Chrome of the user. pi has the same server in ~/.pi/agent/mcp.json.
+  "mcp": {
+    "servers": {
+      "chrome-devtools": {
+        "type": "local",
+        "command": [
+          "/opt/homebrew/bin/npx",
+          "-y",
+          "chrome-devtools-mcp@1.14.0",
+          "--autoConnect",
+          "--no-usage-statistics",
+          "--no-performance-crux"
+        ],
+        // npx must find the Homebrew node before the asdf shim.
+        "environment": { "PATH": "/opt/homebrew/bin:{env:PATH}" }
+      }
+    }
+  },
   "permission": {
     "edit": "allow",
     "bash": {
