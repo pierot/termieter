@@ -3,6 +3,9 @@
   "defaultProvider": "omlx",
   "defaultModel": "Inkling-2-Mini-oQ4e-mtp",
   "defaultThinkingLevel": "xhigh",
+  "modelThinkingLevels": {
+    "omlx/Inkling-2-Mini-oQ4e-mtp": "high"
+  },
   "quietStartup": true,
   "theme": "neon-noir",
   "retry": {

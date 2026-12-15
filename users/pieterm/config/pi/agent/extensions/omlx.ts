@@ -8,10 +8,10 @@ const URL_FILE = `${homedir()}/.omlx/base_url`;
 const BASE_URL = existsSync(URL_FILE) ? readFileSync(URL_FILE, "utf8").trim() : "http://127.0.0.1:9000/v1";
 // Inference-only oMLX sub key. OpenCode uses the same file.
 const KEY_FILE = `${homedir()}/.omlx/opencode.key`;
-const EFFORT_LEVELS = ["minimal", "low", "medium", "high", "xhigh", "max"];
+const THINKING_LEVELS = ["off", "minimal", "low", "medium", "high", "xhigh", "max"];
 
 type Listed = { id: string; model_type: string; max_model_len: number | null };
-type Status = { id: string; max_tokens: number; thinking_default: boolean | null; reasoning_efforts: string[] };
+type Status = { id: string; max_tokens: number; reasoning_levels: string[] };
 
 async function get<T>(path: string, signal: AbortSignal): Promise<T> {
   const key = readFileSync(KEY_FILE, "utf8").trim();
@@ -31,21 +31,22 @@ async function fetchModels(signal: AbortSignal) {
     .filter((model) => model.model_type === "llm" || model.model_type === "vlm")
     .map((model) => {
       const details = status.models.find((entry) => entry.id === model.id);
-      const efforts = details?.reasoning_efforts ?? [];
+      // The levels that the chat template of the model renders, "off" included.
+      const levels = details?.reasoning_levels ?? [];
+      const reasoning = levels.some((level) => level !== "off");
       return {
         id: model.id,
         name: model.id,
-        // oMLX reports a thinking default only for a model with a thinking switch.
-        reasoning: details?.thinking_default != null,
+        reasoning,
         input: (model.model_type === "vlm" ? ["text", "image"] : ["text"]) as ("text" | "image")[],
         cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
         contextWindow: model.max_model_len ?? 128000,
         maxTokens: details?.max_tokens ?? 32768,
         // oMLX takes enable_thinking and reasoning_effort as request fields.
-        compat: { thinkingFormat: "qwen" as const, supportsReasoningEffort: efforts.length > 0 },
+        compat: { thinkingFormat: "qwen" as const, supportsReasoningEffort: reasoning },
         // A level that the chat template of the model does not know is not available.
-        thinkingLevelMap: efforts.length
-          ? Object.fromEntries(EFFORT_LEVELS.map((level) => [level, efforts.includes(level) ? level : null]))
+        thinkingLevelMap: reasoning
+          ? Object.fromEntries(THINKING_LEVELS.map((level) => [level, levels.includes(level) ? level : null]))
           : undefined,
       };
     });
