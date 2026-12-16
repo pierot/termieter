@@ -179,11 +179,11 @@ wt_tmux() {
 
   local worktree_path="$(pwd)"
 
-  tmux rename-window "$branch"
-  tmux split-window -h -c "$worktree_path"
-  tmux split-window -v -c "$worktree_path"
-  tmux select-pane -t 0
-  tmux send-keys "cd $worktree_path" Enter
+  tmux rename-window -t "$TMUX_PANE" "$branch"
+  local right_pane="$(tmux split-window -h -t "$TMUX_PANE" -c "$worktree_path" -P -F '#{pane_id}')"
+  tmux split-window -v -t "$right_pane" -c "$worktree_path"
+  tmux select-pane -t "$TMUX_PANE"
+  tmux send-keys -t "$TMUX_PANE" "cd $worktree_path" Enter
 }
 
 # Switch to (or create) a worktree with worktrunk, set up a tmux layout (2 panes: left | right) and start claude in the left pane
@@ -209,9 +209,9 @@ wt_claude() {
 
   local worktree_path="$(pwd)"
 
-  tmux rename-window "$branch"
+  tmux rename-window -t "$TMUX_PANE" "$branch"
   # -d keeps this (left) pane active, so claude starts in the active pane
-  tmux split-window -h -d -c "$worktree_path"
+  tmux split-window -h -d -t "$TMUX_PANE" -c "$worktree_path"
   claude
 }
 
