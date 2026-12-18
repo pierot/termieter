@@ -201,6 +201,12 @@ users/pieterm/config/wireshark/**
 # ctx daemon units, written by `ctx setup` (machine state, not config)
 users/pieterm/config/systemd/user/ctx.service
 users/pieterm/config/systemd/user/default.target.wants/ctx.service
+# Herdr app: track only the files the person owns, Herdr writes the rest
+# (shipped mods and layouts are replaced on every start; add a line per own mod or layout)
+users/pieterm/config/herdr-app/*
+!users/pieterm/config/herdr-app/settings.json
+!users/pieterm/config/herdr-app/keys.json
+!users/pieterm/config/herdr-app/programs.json
 
 
 ./.claude
